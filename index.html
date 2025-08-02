@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gurzaty</title>
+    <link rel="icon" href="https://i.postimg.cc/dthCkgkB/image.png" type="image/png">
+
+    <style>
+        /* التنسيقات العامة */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* رأس الصفحة */
+        header {
+            background-color: #ffffff;
+            padding: 1rem 1rem 2rem;
+            text-align: center;
+        }
+
+            header img {
+                max-width: 120px;
+                border-radius: 50%;
+                margin-bottom: 0.5rem;
+            }
+
+            header h1 {
+                margin: 0;
+                color: #a05c43;
+                font-size: 1.4rem;
+            }
+
+        /* شريط التنقل */
+        nav {
+            background-color: #c9346e;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            padding: 0.5rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+            nav a {
+                color: white;
+                text-decoration: none;
+                padding: 0.5rem 1rem;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+
+                nav a:hover {
+                    background-color: #a1285a;
+                }
+
+                nav a.active {
+                    background-color: #ffb6c1; /* أوضح من الرمادي */
+                    color: #333; /* نص غامق */
+                }
+
+        /* العناوين */
+        .section-title {
+            text-align: center;
+            font-size: 1.3rem;
+            margin-top: 2rem;
+            background-color: #ffffff;
+            padding: 0.5rem;
+            border-radius: 8px;
+            color: #bb1861;
+        }
+
+        /* المنتجات */
+        .products {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            padding: 2rem;
+        }
+
+            .products.active {
+                display: grid;
+            }
+
+        .product {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 0.8rem;
+            text-align: center;
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            height: auto;
+            min-height: 100%;
+            box-sizing: border-box;
+        }
+
+            .product img {
+                width: 100%;
+                height: 50%;
+                object-fit: cover;
+                border-radius: 6px;
+                margin-bottom: 0.5rem;
+            }
+
+            .product h3 {
+                margin-top: 0;
+                font-size: 1rem;
+            }
+
+        .code {
+            background-color: #f4f4f4;
+            color: #333;
+            font-size: 0.8rem;
+            padding: 4px 6px;
+            display: inline-block;
+            margin: 6px 0;
+            border-radius: 4px;
+        }
+
+        .price {
+            color: #bb1861;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .contact-button {
+            display: inline-block;
+            margin-top: 0.5rem;
+            padding: 0.4rem 0.8rem;
+            background-color: #c9346e;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        footer {
+            background-color: #bbbcbc;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #000;
+        }
+
+        /* زر الرجوع للأعلى */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: #c9346e;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        article img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        img.align-left {
+            float: left;
+            margin-left: 0;
+            margin-right: 1rem;
+            width: 300px;
+        }
+
+        .main-container {
+            background-color: #fff0f5;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap; /* للجوال */
+            justify-content: center;
+        }
+
+        @media (min-width: 900px) {
+            .main-container {
+                flex-wrap: nowrap; /* يمنع النزول في الشاشات الكبيرة */
+                align-items: flex-start;
+            }
+
+            article {
+                flex: 2; /* ياخذ مساحة أكبر */
+            }
+
+            aside {
+                flex: 1; /* ياخذ مساحة أصغر */
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- زر الرجوع للأعلى -->
+    <button id="scrollTopBtn" onclick="scrollToTop()">↑</button>
+
+    <!-- شريط التنقل -->
+    <nav id="navbar">
+        <a href="javascript:void(0)" onclick="showHome(this)" class="active">الصفحة الرئيسية</a>
+        <a href="javascript:void(0)" onclick="showSection('qemat', this)">القماط</a>
+        <a href="javascript:void(0)" onclick="showSection('duma', this)">الدمى</a>
+        <a href="javascript:void(0)" onclick="showSection('mafarsh', this)">مفرش الورد</a>
+        <a href="javascript:void(0)" onclick="showSection('taqm', this)">طقم دمى المواليد</a>
+
+    </nav>
+
+    <!-- الصفحة الرئيسية -->
+    <div class="main-container">
+
+        <!-- المحتوى الرئيسي -->
+        <article style="flex: 1 1 60%; min-width: 300px; background: #ffffff; border-radius: 15px; padding: 2rem; line-height: 2; color: #4b2c33; font-size: 1.1rem;">
+
+            <h2 style="color: #d63384; margin-bottom: 1.5rem; font-size: 1.8rem;">🧶 تعريف فن الكروشيه</h2>
+            <p>
+                يُعد الكروشيه (بالإنجليزية: <strong style="color:#c2185b;">Crochet</strong>) شكلاً من أشكال الحياكة، والتي تتم باستخدام سنارة خاصة لحياكة خيوط الغزل، أو خيوط الصوف.
+                ترتكز جميع غرز الكروشيه على السلسلة، أو على غرزة الحشو، ويتم في غرزة العمود لف الخيط مرة واحدة حول السنارة قبل تشكيل الغرزة.
+                تُعد جميع الغرز والأنماط الأخرى في الكروشيه مجرد تركيبات مختلفة من غرزة الحشو وغرزة العمود.
+                تطوّرت حرفة الكروشيه اليدوية في القرن التاسع عشر، كشكل من أشكال التطريز التي تستخدم السنارة بدلاً من الإبرة، لتشكيل نسيج من السلاسل المترابطة من الخيوط،
+                وتم إدخال فن الكروشيه في أواخر الأربعينيات من القرن التاسع عشر إلى أيرلندا كإجراء لتخفيف المجاعة.
+            </p>
+
+            <div style="text-align: center; margin: 1.5rem 0;">
+                <img src="https://i.postimg.cc/yY07JdNT/18.jpg" alt="أساسيات الكروشيه" style="width: 60%; border-radius: 10px;" />
+            </div>
+
+            <h3 style="color:#d63384;">🎯 أهداف الكروشيه</h3>
+            <p>
+                يهدف العاملون في حرفة الكروشيه إلى إكمال أعمال حرفية تكون مفيدة وجميلة، مثل: بطانيات الأطفال، جوارب الأطفال، الأوشحة، القبعات، الشالات، الحقائب، وأكياس التسوق.
+                كما يمكن صنع المجوهرات، الستائر، والعديد من الزينة باستخدام الكروشيه.
+                يمكن لمحترفي الكروشيه الجمع بين الغرز الأساسية بطرق مختلفة لإنشاء أنماط فريدة مثل:
+                غرزة الصدفة (<em>Shell</em>)، غرزة <em>V</em>، والغرزة العنقودية.
+            </p>
+
+            <div style="text-align: center;">
+                <img src="https://i.postimg.cc/HnwPmjwS/19.jpg" alt="منتجات الكروشيه" style="width: 60%; border-radius: 10px;" />
+            </div>
+
+            <h3 style="color:#d63384;">🔄 أوجه التشابه والاختلاف بين الكروشيه والحياكة</h3>
+            <p>
+                كثير من الناس يخلطون بين الكروشيه والحياكة، فكلاهما يستخدم الصوف لإنتاج مشاريع مثل: الشالات، القبعات، الأوشحة.
+                لكن يمكن التمييز بينهما من خلال الأدوات:
+            </p>
+            <ul style="color: #6a1b4d;">
+                <li><strong>الكروشيه:</strong> يتم باستخدام سنارة واحدة فقط.</li>
+                <li><strong>الحياكة (Knitting):</strong> تُستخدم فيها إبرتان مدببتان أو دائريتان.</li>
+            </ul>
+
+            <div style="text-align: center;">
+                <img src="https://i.postimg.cc/FK0r2Vf3/21.jpg" alt="الفرق بين الكروشيه والحياكة" style="width: 60%; border-radius: 10px;" />
+            </div>
+
+        </article>
+
+
+        <!-- الجانب الأيسر -->
+        <aside style="flex: 1 1 30%; min-width: 250px; background: #ffe6f0; border-radius: 15px; padding: 1.5rem; color: #7b1e57; text-align: center; box-shadow: inset 0 0 10px rgba(0,0,0,0.05);">
+            <h3 style="margin-bottom: 1rem;">🌸 ركن الكروشيه</h3>
+            <p style="line-height: 1.8;">مرحبًا بكِ في عالم الغرز والإبداع! في هذا الركن ستجدين لمسات من الإلهام، روابط مفيدة، وربما مساحة لعرض منتجاتك.</p>
+            <img src="https://i.postimg.cc/1XqNTqZd/12.jpg" alt="أدوات الكروشيه" style="width: 100%; border-radius: 10px; margin: 1rem 0;" />
+            <div style="margin-top: 1.5rem;">
+                <a href="https://wa.me/96891234567" target="_blank" style="display: inline-block; background-color: #25d366; color: white; padding: 0.6rem 1.2rem; margin-bottom: 0.8rem; border-radius: 8px; text-decoration: none; font-weight: bold;">💬 تواصلي عبر واتساب</a><br />
+                <a href="https://www.instagram.com/gurzaty.om" target="_blank" style="display: inline-block; background-color: #d63384; color: white; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: bold;">📸 تابعينا على إنستقرام</a>
+            </div>
+
+
+
+        </aside>
+    </div>
+
+    <h2 class="section-title" id="qemat-title" style="display:none">قسم القماط</h2>
+    <section class="products" id="qemat">
+        <div class="product">
+            <img src="https://i.postimg.cc/WzCdr85x/9.jpg" alt="طقم قماط مع ربطة رأس وجوارب" />
+            <h3>طقم قماط مع ربطة رأس وجوارب</h3>
+            <span class="code">كود المنتج: 001</span>
+            <p>قماط كبير (32×45 إنش)، ربطة رأس، جوارب حديث ولادة</p>
+            <p class="price">18 ر.ع</p>
+            <a class="contact-button"
+               href="https://wa.me/96894053330?text=مرحباً، أرغب في طلب المنتج التالي:%0Aالاسم: طقم قماط مع ربطة رأس وجوارب%0Aالكود: 001%0Aالسعر: 18 ر.ع%0Aرابط الصورة:https://postimg.cc/64V6xrJh">
+                اطلب الآن
+            </a>
+        </div>
+
+        <div class="product">
+            <img src="https://i.postimg.cc/bwQZDQkF/3.jpg" alt="طقم قماط مع ربطة رأس وجوارب" />
+            <h3>طقم قماط مع ربطة رأس وجوارب</h3>
+            <span class="code">كود المنتج: 002</span>
+            <p>قماط كبير (32×45 إنش)، ربطة رأس، جوارب حديث ولادة</p>
+            <p class="price">16 ر.ع</p>
+            <a class="contact-button"
+               href="https://wa.me/96894053330?text=مرحباً، أرغب في طلب المنتج التالي:%0Aالاسم: طقم قماط مع ربطة رأس وجوارب%0Aالكود: 002%0Aالسعر: 16 ر.ع%0Aرابط الصورة:https://postimg.cc/21SkgLH4">
+                اطلب الآن
+            </a>
+        </div>
+
+        <div class="product">
+            <img src="https://i.postimg.cc/W4ThMh7p/1.jpg" alt="طقم قماط مع ربطة رأس وجوارب" />
+            <h3>طقم قماط مع ربطة رأس وجوارب</h3>
+            <span class="code">كود المنتج: 003</span>
+            <p>قماط كبير (32×45 إنش)، ربطة رأس، جوارب حديث ولادة</p>
+            <p class="price">18 ر.ع</p>
+            <a class="contact-button"
+               href="https://wa.me/96894053330?text=مرحباً، أرغب في طلب المنتج التالي:%0Aالاسم: طقم قماط مع ربطة رأس وجوارب%0Aالكود: 003%0Aالسعر: 18 ر.ع%0Aرابط الصورة:https://postimg.cc/JsYr87gS">
+                اطلب الآن
+            </a>
+        </div>
+    </section>
+
+    <h2 class="section-title" id="duma-title" style="display:none">قسم الدمى</h2>
+    <section class="products" id="duma">
+        <div class="product">
+            <img src="https://i.postimg.cc/kMp6kM7w/4.jpg" alt="دمية سندريلا" />
+            <h3>دمية سندريلا كروشيه ناعمة للأطفال</h3>
+            <span class="code">كود المنتج: 004</span>
+            <p>دمية كروشيه ناعمة للأطفال (القياس: 29 سم)</p>
+            <p class="price">9 ر.ع</p>
+            <a class="contact-button"
+               href="https://wa.me/96894053330?text=مرحباً، أرغب في طلب المنتج التالي:%0Aالاسم: دمية سندريلا%0Aالكود: 004%0Aالسعر: 9 ر.ع%0Aرابط الصورة:https://postimg.cc/s15gWrQZ">
+                اطلب الآن
+            </a>
+        </div>
+
+        <div class="product">
+            <img src="https://i.postimg.cc/0Q5Kqb6X/7.jpg" alt="دمية ربانزل" />
+            <h3>دمية ربانزل كروشيه ناعمة للأطفال</h3>
+            <span class="code">كود المنتج: 005</span>
+            <p>دمية كروشيه ناعمة للأطفال (القياس: 29 سم)</p>
+            <p class="price">9 ر.ع</p>
+            <a class="contact-button"
+               href="https://wa.me/96894053330?text=مرحباً، أرغب في طلب المنتج التالي:%0Aالاسم: دمية ربانزل%0Aالكود: 005%0Aالسعر: 9 ر.ع%0Aرابط الصورة:https://postimg.cc/xk71vj3L">
+                اطلب الآن
+            </a>
+        </div>
+
+        <div class="product">
+            <img src="https://i.postimg.cc/zf73p8dC/11.jpg" alt="دمية إزميرالدا" />
+            <h3>دمية إزميرالدا كروشيه ناعمة للأطفال</h3>
+            <span class="code">كود المنتج: 006</span>
+            <p>دمية كروشيه ناعمة للأطفال (القياس: 29 سم)</p>
+            <p class="price">9 ر.ع</p>
+            <a class="contact-button"
+               href="https://wa.me/96894053330?text=مرحباً، أرغب في طلب المنتج التالي:%0Aالاسم: دمية إزميرالدا%0Aالكود: 006%0Aالسعر: 9 ر.ع%0Aرابط الصورة:https://postimg.cc/qttkvVHq">
+                اطلب الآن
+            </a>
+        </div>
+
+        <div class="product">
+            <img src="https://i.postimg.cc/sXnQfs7j/6.jpg" alt="مجموعة دمى لعبة سوبر ماريو" />
+            <h3>مجموعة دمى لعبة سوبر ماريو كروشيه ناعمة للأطفال</h3>
+            <span class="code">كود المنتج: 007</span>
+            <p>دمية كروشيه ناعمة للأطفال (القياس: 29 سم)</p>
+            <p>السعر للدمية الواحدة</p>
+            <p class="price">9 ر.ع</p>
+            <a class="contact-button"
+               href="https://wa.me/96894053330?text=مرحباً، أرغب في طلب المنتج التالي:%0Aالاسم: مجموعة دمى لعبة سوبر ماريو بالتحديد (.........)%0Aالكود: 007%0Aالسعر: 9 ر.ع%0Aرابط الصورة:https://postimg.cc/VrCLDyKp">
+                اطلب الآن
+            </a>
+        </div>
+
+        <div class="product">
+            <img src="https://i.postimg.cc/43QHMz3h/20.jpg" alt="دمية أرنب" />
+            <h3>دمية أرنب كروشيه ناعمة للأطفال</h3>
+            <span class="code">كود المنتج: 008</span>
+            <p>دمية كروشيه ناعمة للأطفال (القياس: 32 سم)</p>
+            <p class="price">8 ر.ع</p>
+            <a class="contact-button"
+               href="https://wa.me/96894053330?text=مرحباً، أرغب في طلب المنتج التالي:%0Aالاسم: دمية أرنب%0Aالكود: 008%0Aالسعر: 8 ر.ع%0Aرابط الصورة:https://postimg.cc/bGdvSSkz">
+                اطلب الآن
+            </a>
+        </div>
+
+        <div class="product">
+            <img src="https://i.postimg.cc/9QfT1GTb/15.jpg" alt="دمية المهندس معمار" />
+            <h3>دمية المهندس معمار</h3>
+            <span class="code">كود المنتج: 009</span>
+            <p>دمية كروشيه مع تعليقة ميدالية (القياس: 14.5 سم)</p>
+            <p class="price">2.5 ر.ع</p>
+            <a class="contact-button"
+               href="https://wa.me/96894053330?text=مرحباً، أرغب في طلب المنتج التالي:%0Aالاسم: دمية المهندس معمار%0Aالكود: 009%0Aالسعر: 2.5 ر.ع%0Aرابط الصورة:https://postimg.cc/1fLf3VvV">
+                اطلب الآن
+            </a>
+        </div>
+
+        <div class="product">
+            <img src="https://i.postimg.cc/NF7TCDpJ/13.jpg" alt="دمية د.غرزة" />
+            <h3>دمية د.غرزة</h3>
+            <span class="code">كود المنتج: 010</span>
+            <p>دمية كروشيه مع تعليقة ميدالية (القياس: 14.5 سم)</p>
+            <p class="price">2.5 ر.ع</p>
+            <a class="contact-button"
+               href="https://wa.me/96894053330?text=مرحباً، أرغب في طلب المنتج التالي:%0Aالاسم: دمية د.غرزة%0Aالكود: 010%0Aالسعر: 2.5 ر.ع%0Aرابط الصورة:https://postimg.cc/9w0rrd3Z">
+                اطلب الآن
+            </a>
+        </div>
+
+        <div class="product">
+            <img src="https://i.postimg.cc/15BwpWg4/14.jpg" alt="دمية الأميرة عنقود" />
+            <h3>دمية الأميرة عنقود</h3>
+            <span class="code">كود المنتج: 011</span>
+            <p>دمية كروشيه مع تعليقة ميدالية (القياس: 14.5 سم)</p>
+            <p class="price">2.5 ر.ع</p>
+            <a class="contact-button"
+               href="https://wa.me/96894053330?text=مرحباً، أرغب في طلب المنتج التالي:%0Aالاسم: دمية الأميرة عنقود%0Aالكود: 011%0Aالسعر: 2.5 ر.ع%0Aرابط الصورة:https://postimg.cc/6y78KffN">
+                اطلب الآن
+            </a>
+        </div>
+
+        <div class="product">
+            <img src="https://i.postimg.cc/4NspHCxr/16.jpg" alt="دمية الممرضة شفا" />
+            <h3>دمية الممرضة شفا</h3>
+            <span class="code">كود المنتج: 012</span>
+            <p>دمية كروشيه مع تعليقة ميدالية (القياس: 14.5 سم)</p>
+            <p class="price">2.5 ر.ع</p>
+            <a class="contact-button"
+               href="https://wa.me/96894053330?text=مرحباً، أرغب في طلب المنتج التالي:%0Aالاسم: دمية الممرضة شفا%0Aالكود: 012%0Aالسعر: 2.5 ر.ع%0Aرابط الصورة:https://postimg.cc/F1CYwBcZ">
+                اطلب الآن
+            </a>
+        </div>
+
+        <div class="product">
+            <img src="https://i.postimg.cc/44zz34s6/17.jpg" alt="دمية الأميرة مرجانه" />
+            <h3>دمية الأميرة مرجانه</h3>
+            <span class="code">كود المنتج: 013</span>
+            <p>دمية كروشيه مع تعليقة ميدالية (القياس: 14.5 سم)</p>
+            <p class="price">2.5 ر.ع</p>
+            <a class="contact-button"
+               href="https://wa.me/96894053330?text=مرحباً، أرغب في طلب المنتج التالي:%0Aالاسم: دمية الأميرة مرجانه%0Aالكود: 013%0Aالسعر: 2.5 ر.ع%0Aرابط الصورة:https://postimg.cc/Th3y76y1">
+                اطلب الآن
+            </a>
+        </div>
+
+
+    </section>
+
+    <h2 class="section-title" id="mafarsh-title" style="display:none">قسم مفرش الورد</h2>
+    <section class="products" id="mafarsh">
+        <div class="product">
+            <img src="https://i.postimg.cc/W1RD19Fk/5.jpg" alt="مفرش كروشيه ورد" />
+            <h3>مفرش كروشيه ورد دائري يدوي</h3>
+            <span class="code">كود المنتج: 014</span>
+            <p>مفرش دائري يدوي ناعم (القياس: 21.5 إنش)</p>
+            <p class="price">4.400 ر.ع</p>
+            <a class="contact-button"
+               href="https://wa.me/96894053330?text=مرحباً، أرغب في طلب المنتج التالي:%0Aالاسم: مفرش كروشيه ورد%0Aالكود: 014%0Aالسعر: 4.400 ر.ع%0Aرابط الصورة:https://postimg.cc/8jHkymbp">
+                اطلب الآن
+            </a>
+        </div>
+
+        <div class="product">
+            <img src="https://i.postimg.cc/8cjFj9mh/8.jpg" alt="مفرش كروشيه ورد" />
+            <h3>مفرش كروشيه ورد دائري يدوي</h3>
+            <span class="code">كود المنتج: 015</span>
+            <p>مفرش دائري يدوي ناعم (القياس: 36 إنش)</p>
+            <p class="price">15.400 ر.ع</p>
+            <a class="contact-button"
+               href="https://wa.me/96894053330?text=مرحباً، أرغب في طلب المنتج التالي:%0Aالاسم: مفرش كروشيه ورد%0Aالكود: 015%0Aالسعر: 15.400 ر.ع%0Aرابط الصورة:https://postimg.cc/30QrqL6R">
+                اطلب الآن
+            </a>
+        </div>
+    </section>
+
+
+    <h2 class="section-title" id="taqm-title" style="display:none">قسم دمى المواليد</h2>
+    <section class="products" id="taqm">
+
+        <div class="product">
+            <img src="https://i.postimg.cc/vZz08c4j/2.jpg" alt="طقم كروشيه للمولودة" />
+            <h3>طقم كروشيه للمولودة</h3>
+            <span class="code">كود المنتج: 016</span>
+            <p>دمية ناعمة + خشخيشة + علاقة مصاصة (القياس: 32 سم)</p>
+            <p class="price">10 ر.ع</p>
+            <a class="contact-button" href="https://wa.me/96894053330?text=مرحباً، أرغب في طلب المنتج التالي:%0Aالاسم: طقم كروشيه للمولودة%0Aالكود: 016%0Aالسعر: 10 ر.ع%0Aرابط الصورة:https://postimg.cc/Vd1LBVnZ">اطلب الآن</a>
+        </div>
+
+
+    </section>
+
+
+    <footer>
+        © 2025 شكرًا من القلب على دعمكم غُرزتي، وجودكم يصنع الفَرق! جميع الحقوق محفوظة.
+    </footer>
+
+    <script>
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function setActiveLink(clickedLink) {
+            document.querySelectorAll("#navbar a").forEach(link => link.classList.remove("active"));
+            if (clickedLink) clickedLink.classList.add("active");
+        }
+        function showSection(id, link) {
+            const sections = document.querySelectorAll(".products");
+            const titles = document.querySelectorAll(".section-title");
+            sections.forEach(s => s.classList.remove("active"));
+            titles.forEach(t => t.style.display = "none");
+            document.getElementById(id).classList.add("active");
+            document.getElementById(id + "-title").style.display = "block";
+            window.scrollTo({ top: document.getElementById(id + "-title").offsetTop - 80, behavior: 'smooth' });
+            setActiveLink(link);
+        }
+        function showHome(link) {
+            const sections = document.querySelectorAll(".products");
+            const titles = document.querySelectorAll(".section-title");
+            sections.forEach(s => s.classList.remove("active"));
+            titles.forEach(t => t.style.display = "none");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setActiveLink(link);
+        }
+    </script>
+
+</body>
+</html>
